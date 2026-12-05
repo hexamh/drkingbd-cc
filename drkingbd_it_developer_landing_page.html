@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth [color-scheme:dark]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Independent developer building custom Telegram bots, backend APIs, web tools, and lean Linux server setups at drkingbd.cc.">
+    <meta name="theme-color" content="#0b0b0d">
+    <title>drkingbd.cc - Custom Bots, Web Tools &amp; Backend Dev</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Tailwind Design Tokens & Theme Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        serif: ['Instrument Serif', 'ui-serif', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
+                    colors: {
+                        ink: {
+                            950: '#0b0b0d',
+                            900: '#121216',
+                            850: '#18181e',
+                            800: '#22222a',
+                            700: '#31313c',
+                        },
+                        paper: {
+                            100: '#f5f2eb',
+                            200: '#e4e0d6',
+                            300: '#c8c3b8',
+                            400: '#aba69b',
+                            500: '#8a857b',
+                        },
+                        craft: {
+                            amber: '#f59e0b',
+                            copper: '#e07a5f',
+                            tg: '#38bdf8',
+                            sage: '#34d399',
+                        },
+                    },
+                    backgroundImage: {
+                        workbench: [
+                            'radial-gradient(ellipse 75% 42% at 50% -8%, rgba(245, 158, 11, 0.11), transparent 70%)',
+                            'radial-gradient(ellipse 48% 34% at 88% 10%, rgba(56, 189, 248, 0.065), transparent 65%)',
+                            'linear-gradient(to right, rgba(245, 242, 235, 0.028) 1px, transparent 1px)',
+                            'linear-gradient(to bottom, rgba(245, 242, 235, 0.028) 1px, transparent 1px)',
+                        ].join(', '),
+                        'card-surface': 'linear-gradient(180deg, rgba(24, 24, 30, 0.92) 0%, rgba(15, 15, 19, 0.98) 100%)',
+                    },
+                    backgroundSize: {
+                        workbench: '100% 100%, 100% 100%, 48px 48px, 48px 48px',
+                    },
+                    boxShadow: {
+                        craft: 'inset 0 1px 0 0 rgba(255, 255, 255, 0.05), 0 16px 36px -14px rgba(0, 0, 0, 0.72)',
+                        'craft-hover': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 24px 48px -16px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(245, 158, 11, 0.18)',
+                        'amber-glow': '0 10px 30px -10px rgba(245, 158, 11, 0.38)',
+                    },
+                    transitionTimingFunction: {
+                        craft: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="min-h-dvh bg-ink-950 bg-workbench bg-[length:100%_100%,100%_100%,48px_48px,48px_48px] font-sans text-paper-100 antialiased overflow-x-clip selection:bg-craft-amber selection:text-ink-950">
+
+    <!-- Top Reading Progress Indicator -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 bg-transparent">
+        <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-craft-amber via-amber-300 to-craft-tg transition-[width] duration-150 ease-out motion-reduce:transition-none"></div>
+    </div>
+
+    <!-- Accessible Skip Navigation Link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-craft-amber focus:px-4 focus:py-2.5 focus:text-xs focus:font-bold focus:text-ink-950 focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-paper-100">
+        Skip to content
+    </a>
+
+    <!-- =====================================================================
+         EMBEDDED DEFAULT config.json
+         Renders immediately (zero cold-start delay), then checks ./config.json
+         and saved browser edits seamlessly in the background.
+    ====================================================================== -->
+    <script id="site-config" type="application/json">
+{
+  "meta": {
+    "domain": "drkingbd.cc",
+    "domainUrl": "https://drkingbd.cc",
+    "title": "DrKingBD",
+    "role": "Independent Developer & Bot Builder",
+    "telegramHandle": "@drkingbd",
+    "telegramUrl": "https://t.me/drkingbd",
+    "availability": "Open for 1 or 2 new projects right now",
+    "location": "Dhaka, BD (UTC+6)",
+    "version": "v3"
+  },
+  "hero": {
+    "eyebrow": "DRKINGBD.CC",
+    "headlinePart1": "I write custom software,",
+    "headlineSerif": "Telegram bots and backend tools",
+    "headlinePart2": "that actually stay running.",
+    "story": "Hey, I'm the person behind drkingbd.cc. Most of my days go into building Telegram bots, backend APIs, payment glue, and setting up clean Linux servers. When you reach out, you're chatting directly with the guy who writes your code. Tell me what you want to build, and I'll give you an honest answer on cost and time.",
+    "primaryCta": "Chat on Telegram",
+    "secondaryCta": "Estimate a project",
+    "principles": [
+      "Clean code you can actually read later",
+      "You get 100% of the source code",
+      "Direct chat at t.me/drkingbd"
+    ],
+    "dossier": {
+      "label": "QUICK OVERVIEW",
+      "status": "AVAILABLE",
+      "rows": [
+        { "key": "Main stack", "value": "TypeScript, Go, Python, Bash" },
+        { "key": "Telegram work", "value": "Grammy, Telegraf, MTProto" },
+        { "key": "Reply time", "value": "Usually a couple of hours" },
+        { "key": "Handover", "value": "Private Git repo + setup notes" },
+        { "key": "Telegram", "value": "https://t.me/drkingbd" }
+      ],
+      "footnote": "I work solo, so you always know who is writing and deploying your code."
+    }
+  },
+  "stats": [
+    {
+      "label": "PROJECTS SHIPPED",
+      "value": "100+",
+      "note": "Bots, web tools, and private scripts built over the years"
+    },
+    {
+      "label": "USUAL TIMELINE",
+      "value": "5-10 days",
+      "note": "Most small and medium builds wrap up in about a week"
+    },
+    {
+      "label": "SERVER APPROACH",
+      "value": "Lean",
+      "note": "Simple Linux and Docker setups without bloated extras"
+    },
+    {
+      "label": "BEST WAY TO REACH ME",
+      "value": "@drkingbd",
+      "note": "I check Telegram throughout the day (UTC+6)"
+    }
+  ],
+  "servicesSection": {
+    "kicker": "01 / WHAT I DO",
+    "title": "Useful software, built the straightforward way.",
+    "subtitle": "I like keeping things simple and easy to maintain. Tell me what problem you're trying to fix and we'll pick the right tools for it."
+  },
+  "services": [
+    {
+      "id": "tg-bots",
+      "tag": "Popular",
+      "icon": "fa-brands fa-telegram",
+      "accent": "tg",
+      "title": "Telegram Bots & Mini-Apps",
+      "description": "Shop bots, paid channel managers, support bots, or full Telegram Mini-Apps. Written carefully so they don't lag or drop webhooks when traffic picks up.",
+      "stack": "TypeScript, Grammy, MTProto, Redis",
+      "deliverable": "Full source + Docker or systemd setup"
+    },
+    {
+      "id": "web-apps",
+      "tag": "Web",
+      "icon": "fa-solid fa-layer-group",
+      "accent": "amber",
+      "title": "Web Apps & Admin Panels",
+      "description": "Internal dashboards, small SaaS tools, customer portals, and licensing panels. Fast to load and comfortable to use on both a phone and a laptop.",
+      "stack": "Next.js, React, Tailwind, PostgreSQL",
+      "deliverable": "Responsive UI + documented REST API"
+    },
+    {
+      "id": "apis-payments",
+      "tag": "Backend",
+      "icon": "fa-solid fa-plug",
+      "accent": "sage",
+      "title": "APIs, Webhooks & Payments",
+      "description": "Connecting apps and payment services that need to talk to each other. Crypto or local payment checks, webhook handlers, and retry queues when a service hiccups.",
+      "stack": "Node.js, Go, Python, WebSockets",
+      "deliverable": "Safe webhooks + background workers"
+    },
+    {
+      "id": "linux-devops",
+      "tag": "Servers",
+      "icon": "fa-solid fa-server",
+      "accent": "copper",
+      "title": "Linux VPS Setup & Cleanup",
+      "description": "If your server feels messy or keeps going down, I can sort it out. Fresh Ubuntu or Debian setup, Nginx proxies, Cloudflare rules, SSL, and scheduled backups.",
+      "stack": "Ubuntu/Debian, Docker, Nginx, Cloudflare",
+      "deliverable": "Locked-down SSH + smooth deploys"
+    },
+    {
+      "id": "automation",
+      "tag": "Automation",
+      "icon": "fa-solid fa-gears",
+      "accent": "amber",
+      "title": "Watchers, Scrapers & Scripts",
+      "description": "Small background scripts that check prices, stock changes, on-chain events, or site uptime and ping your Telegram the second something moves.",
+      "stack": "Python, Playwright, FastAPI, Cron",
+      "deliverable": "Lightweight script + instant alerts"
+    },
+    {
+      "id": "fixes-audits",
+      "tag": "Cleanup",
+      "icon": "fa-solid fa-screwdriver-wrench",
+      "accent": "sage",
+      "title": "Fixing Broken Code",
+      "description": "Stuck with a half-finished repo or a bot that keeps crashing? I can jump into your existing code, hunt down the bugs, patch holes, and get it stable again.",
+      "stack": "Git, Debugging, Security Fixes",
+      "deliverable": "Clean commits + plain notes on fixes"
+    }
+  ],
+  "slaMatrix": {
+    "caption": "Rough starting prices and timelines. The exact quote depends on what your project actually needs.",
+    "rows": [
+      { "track": "Telegram Bot / Mini-App", "turnaround": "4-6 days", "starting": "$300", "warranty": "30 days of free bug fixes", "ownership": "Full source + Docker" },
+      { "track": "Web App / Admin Panel", "turnaround": "7-12 days", "starting": "$550", "warranty": "30 days of free bug fixes", "ownership": "Full source + API notes" },
+      { "track": "Custom API / Script", "turnaround": "4-7 days", "starting": "$380", "warranty": "30 days of free bug fixes", "ownership": "Full source + guide" },
+      { "track": "VPS Setup / Bug Fixes", "turnaround": "1-3 days", "starting": "$180", "warranty": "14 days follow-up check", "ownership": "Setup notes + PRs" }
+    ]
+  },
+  "projectsSection": {
+    "kicker": "02 / RECENT WORK",
+    "title": "A few things I've built lately.",
+    "subtitle": "Most client work is private so I can't share names or links, but here are four real setups I put together recently."
+  },
+  "projects": [
+    {
+      "title": "Telegram Shop & Key Delivery Bot",
+      "category": "telegram",
+      "tag": "Telegram & Payments",
+      "metrics": "Instant order delivery",
+      "story": "A digital seller was spending hours every day checking payments and sending keys by hand. I wrote a bot that checks crypto and local payments automatically, sends keys right away, and lets them manage stock inside Telegram.",
+      "tech": ["TypeScript", "Grammy", "Redis", "PostgreSQL"]
+    },
+    {
+      "title": "License Key & User Dashboard",
+      "category": "web",
+      "tag": "Web & API",
+      "metrics": "Fast check-ins, runs 24/7",
+      "story": "Built for a desktop software developer who wanted a clean way to manage paid users. Supports hardware-ID locking, expiry dates, reseller quotas, and sends a quick ping to Telegram on every new signup.",
+      "tech": ["Next.js", "Go", "PostgreSQL", "Tailwind"]
+    },
+    {
+      "title": "Nginx Proxy & Traffic Filtering Setup",
+      "category": "infra",
+      "tag": "Linux Server",
+      "metrics": "Cut server CPU load by ~75%",
+      "story": "A client's API kept slowing to a crawl whenever scraper bots hit their endpoints. I tuned their Linux settings, added proper rate limiting with Nginx and Cloudflare, and brought their server load back down to normal.",
+      "tech": ["Linux", "Nginx", "Cloudflare WAF", "Docker"]
+    },
+    {
+      "title": "24/7 Price & Event Alert Bot",
+      "category": "telegram",
+      "tag": "Automation",
+      "metrics": "Alerts in under a second",
+      "story": "A small Python worker that quietly watches a handful of APIs and WebSocket feeds all day and drops clean, easy-to-read summary messages into a private Telegram group whenever target numbers hit.",
+      "tech": ["Python", "AsyncIO", "WebSockets", "Telegram API"]
+    }
+  ],
+  "orderForm": {
+    "kicker": "03 / START AN ORDER",
+    "title": "Put together a quick project brief.",
+    "subtitle": "Pick what sounds closest to what you need, add a few notes, and send it over to my Telegram. Nothing is set in stone until we chat.",
+    "architectures": [
+      {
+        "name": "Telegram Bot or Mini-App",
+        "desc": "Commands, WebApp UI, database, and server setup",
+        "icon": "fa-brands fa-telegram",
+        "cost": 300,
+        "days": 5
+      },
+      {
+        "name": "Web App or Admin Panel",
+        "desc": "Dashboard, user login, database, and backend API",
+        "icon": "fa-solid fa-table-columns",
+        "cost": 550,
+        "days": 9
+      },
+      {
+        "name": "API, Scraper or Script",
+        "desc": "Backend service, webhook listener, or watcher script",
+        "icon": "fa-solid fa-code-branch",
+        "cost": 380,
+        "days": 6
+      },
+      {
+        "name": "Server Setup or Bug Fixes",
+        "desc": "Linux VPS hardening, Docker setup, or fixing old code",
+        "icon": "fa-solid fa-screwdriver-wrench",
+        "cost": 180,
+        "days": 2
+      }
+    ],
+    "addons": [
+      { "label": "Payment checkout (Crypto / Local)", "cost": 140, "days": 2, "defaultChecked": false },
+      { "label": "Simple web admin panel", "cost": 180, "days": 3, "defaultChecked": true },
+      { "label": "AI / LLM integration", "cost": 150, "days": 2, "defaultChecked": false },
+      { "label": "VPS, domain SSL & daily backups", "cost": 80, "days": 1, "defaultChecked": true }
+    ]
+  },
+  "contactSection": {
+    "kicker": "04 / CONTACT",
+    "title": "Got an idea or a quick question? Message me on Telegram.",
+    "subtitle": "Just drop a message with what you're thinking. No awkward sales calls, just a normal chat with the developer who'll actually build it."
+  }
+}
+    </script>
+
+    <!-- Accessible Live Toast Notification Region -->
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="true" class="pointer-events-none fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-50 flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2.5"></div>
+
+    <!-- =====================================================================
+         LIVE JSON CONFIGURATOR MODAL (Worker-Validated / Import / Download)
+    ====================================================================== -->
+    <div id="json-modal" role="dialog" aria-modal="true" aria-labelledby="json-modal-title" onclick="handleModalBackdropClick(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+        <div id="json-modal-panel" class="flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-ink-700/90 bg-ink-900 shadow-2xl ring-1 ring-white/5">
+            <!-- Modal Header -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink-800 bg-ink-950 px-5 py-4 sm:px-6">
+                <div class="flex items-center gap-3">
+                    <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center rounded-xl border border-craft-amber/40 bg-craft-amber/15 font-mono text-xs font-bold text-craft-amber">{ }</span>
+                    <div>
+                        <h3 id="json-modal-title" class="font-mono text-sm font-bold text-paper-100">config.json - Edit Page Content</h3>
+                        <p class="text-xs text-paper-400">Change any text, price, project, or link here, or download your own <code class="text-craft-amber">config.json</code>.</p>
+                    </div>
+                </div>
+                <button type="button" id="json-modal-close-btn" onclick="toggleJsonModal(false)" aria-label="Close configuration editor" class="inline-flex size-10 items-center justify-center rounded-xl text-paper-400 transition hover:bg-ink-800 hover:text-paper-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                    <i aria-hidden="true" class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <!-- Modal Toolbar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ink-800 bg-ink-850/90 px-5 py-2.5 font-mono text-xs sm:px-6">
+                <div class="flex flex-wrap items-center gap-2">
+                    <label class="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-ink-700 bg-ink-800 px-3 py-1.5 text-paper-200 transition hover:border-craft-amber/40 hover:bg-ink-700 focus-within:ring-2 focus-within:ring-craft-amber">
+                        <i aria-hidden="true" class="fa-solid fa-folder-open text-craft-amber"></i>
+                        <span>Load .json</span>
+                        <input type="file" id="json-file-input" accept=".json,application/json" onchange="loadExternalJsonFile(event)" class="sr-only">
+                    </label>
+                    <button type="button" onclick="formatJsonInEditor()" class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-ink-700 bg-ink-800 px-3 py-1.5 text-paper-200 transition hover:border-paper-400/40 hover:bg-ink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                        <i aria-hidden="true" class="fa-solid fa-wand-magic-sparkles text-paper-300"></i>
+                        <span>Format</span>
+                    </button>
+                    <button type="button" onclick="downloadConfigJson()" class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-ink-700 bg-ink-800 px-3 py-1.5 text-paper-200 transition hover:border-craft-tg/40 hover:bg-ink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                        <i aria-hidden="true" class="fa-solid fa-download text-craft-tg"></i>
+                        <span>Download config.json</span>
+                    </button>
+                    <button type="button" onclick="resetConfigJson()" class="min-h-9 rounded-lg border border-transparent bg-ink-800 px-3 py-1.5 text-paper-400 transition hover:bg-ink-700 hover:text-paper-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                        Reset
+                    </button>
+                </div>
+                <span id="json-status" aria-live="polite" class="inline-flex items-center gap-1.5 text-craft-sage">
+                    <span aria-hidden="true" class="size-1.5 rounded-full bg-current"></span>
+                    <span>JSON looks good</span>
+                </span>
+            </div>
+
+            <!-- JSON Textarea -->
+            <div class="flex flex-1 flex-col overflow-hidden bg-ink-950 p-4 sm:p-5">
+                <label for="json-editor-textarea" class="sr-only">JSON configuration editor</label>
+                <textarea id="json-editor-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" class="h-80 w-full flex-1 resize-none rounded-xl border border-ink-800 bg-ink-950 p-4 font-mono text-xs leading-relaxed text-paper-200 caret-craft-amber transition focus:border-craft-amber focus:outline-none focus:ring-2 focus:ring-craft-amber/20 sm:h-96"></textarea>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink-800 bg-ink-900 px-5 py-4 sm:px-6">
+                <span class="font-mono text-[11px] text-paper-400">Edits save locally in your browser, or drop <code class="text-paper-200">config.json</code> next to <code class="text-paper-200">index.html</code>.</span>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="toggleJsonModal(false)" class="min-h-10 rounded-xl bg-ink-800 px-4 py-2 text-xs font-semibold text-paper-200 transition hover:bg-ink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                        Close
+                    </button>
+                    <button type="button" id="json-save-btn" onclick="applyJsonFromEditor()" class="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-craft-amber px-5 py-2 text-xs font-bold text-ink-950 transition hover:bg-amber-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper-100">
+                        <i aria-hidden="true" class="fa-solid fa-check"></i>
+                        <span>Save Changes</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         STICKY HEADER
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 border-b border-paper-100/10 bg-ink-950/85 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-ink-950/70">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+            <!-- Brand Signature -->
+            <a href="#" class="group flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950">
+                <div class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-ink-700 bg-gradient-to-br from-ink-850 to-ink-950 font-mono text-sm font-bold text-craft-amber shadow-sm transition duration-200 ease-craft group-hover:border-craft-amber/70 group-hover:shadow-amber-glow">
+                    dk/
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="cfg-brand-title" class="truncate text-base font-bold tracking-tight text-paper-100 transition group-hover:text-white">DrKingBD</span>
+                        <span id="cfg-brand-domain" class="shrink-0 rounded-full border border-ink-700 bg-ink-850 px-2 py-0.5 font-mono text-[10px] text-paper-400">drkingbd.cc</span>
+                    </div>
+                    <p id="cfg-brand-role" class="truncate text-[11px] text-paper-400">Independent Developer &amp; Bot Builder</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation with Scrollspy Active State -->
+            <nav aria-label="Primary" class="hidden md:flex items-center gap-1 rounded-full border border-paper-100/10 bg-ink-900/75 p-1 text-xs font-medium text-paper-400 shadow-inner">
+                <a href="#services" data-nav-target="services" class="nav-spy-link rounded-full px-3.5 py-1.5 transition hover:bg-ink-800 hover:text-paper-100 aria-[current=location]:bg-ink-800 aria-[current=location]:text-paper-100 aria-[current=location]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">What I Do</a>
+                <a href="#projects" data-nav-target="projects" class="nav-spy-link rounded-full px-3.5 py-1.5 transition hover:bg-ink-800 hover:text-paper-100 aria-[current=location]:bg-ink-800 aria-[current=location]:text-paper-100 aria-[current=location]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">Recent Work</a>
+                <a href="#order" data-nav-target="order" class="nav-spy-link rounded-full px-3.5 py-1.5 transition hover:bg-ink-800 hover:text-paper-100 aria-[current=location]:bg-ink-800 aria-[current=location]:text-paper-100 aria-[current=location]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">Order</a>
+                <a href="#contact" data-nav-target="contact" class="nav-spy-link rounded-full px-3.5 py-1.5 transition hover:bg-ink-800 hover:text-paper-100 aria-[current=location]:bg-ink-800 aria-[current=location]:text-paper-100 aria-[current=location]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">Contact</a>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="hidden sm:flex items-center gap-2.5">
+                <button type="button" onclick="toggleJsonModal(true, this)" class="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-ink-700 bg-ink-900 px-3 py-2 font-mono text-xs text-paper-200 transition hover:border-craft-amber/40 hover:bg-ink-850 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber" title="Edit or Download config.json">
+                    <span class="font-bold text-craft-amber">{ }</span>
+                    <span>config.json</span>
+                </button>
+                <a id="cfg-nav-tg" href="https://t.me/drkingbd" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center gap-2 rounded-xl bg-paper-100 px-4 py-2 text-xs font-bold text-ink-950 shadow-sm transition hover:bg-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 sm:text-sm">
+                    <i aria-hidden="true" class="fa-brands fa-telegram text-base text-craft-tg"></i>
+                    <span id="cfg-nav-tg-handle">@drkingbd</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="inline-flex size-11 items-center justify-center rounded-xl border border-ink-700 bg-ink-900 text-paper-200 transition hover:bg-ink-850 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber md:hidden">
+                <i id="mobile-menu-icon" aria-hidden="true" class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden border-t border-ink-800 bg-ink-900/95 px-4 pt-3 pb-5 text-sm backdrop-blur-xl md:hidden">
+            <div class="space-y-1">
+                <a href="#services" data-nav-target="services" onclick="toggleMobileMenu(false)" class="nav-spy-link block rounded-xl px-3.5 py-2.5 text-paper-200 transition hover:bg-ink-800 aria-[current=location]:bg-ink-800 aria-[current=location]:font-semibold aria-[current=location]:text-craft-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">01. What I Do</a>
+                <a href="#projects" data-nav-target="projects" onclick="toggleMobileMenu(false)" class="nav-spy-link block rounded-xl px-3.5 py-2.5 text-paper-200 transition hover:bg-ink-800 aria-[current=location]:bg-ink-800 aria-[current=location]:font-semibold aria-[current=location]:text-craft-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">02. Recent Work</a>
+                <a href="#order" data-nav-target="order" onclick="toggleMobileMenu(false)" class="nav-spy-link block rounded-xl px-3.5 py-2.5 text-paper-200 transition hover:bg-ink-800 aria-[current=location]:bg-ink-800 aria-[current=location]:font-semibold aria-[current=location]:text-craft-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">03. Order</a>
+                <a href="#contact" data-nav-target="contact" onclick="toggleMobileMenu(false)" class="nav-spy-link block rounded-xl px-3.5 py-2.5 text-paper-200 transition hover:bg-ink-800 aria-[current=location]:bg-ink-800 aria-[current=location]:font-semibold aria-[current=location]:text-craft-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">04. Contact</a>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-2.5 border-t border-ink-800 pt-4">
+                <button type="button" onclick="toggleMobileMenu(false); toggleJsonModal(true, this);" class="min-h-11 rounded-xl border border-ink-700 bg-ink-850 px-3 py-2.5 font-mono text-xs text-paper-200 transition hover:bg-ink-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                    { } config.json
+                </button>
+                <a id="cfg-mobile-tg" href="https://t.me/drkingbd" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-craft-amber px-3 py-2.5 text-xs font-bold text-ink-950 transition hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper-100">
+                    <i aria-hidden="true" class="fa-brands fa-telegram"></i>
+                    <span id="cfg-mobile-tg-handle">@drkingbd</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+
+        <!-- =====================================================================
+             HERO SECTION
+        ====================================================================== -->
+        <section aria-labelledby="hero-heading" class="border-b border-paper-100/10 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+
+                <!-- Left Editorial Narrative (7 cols) -->
+                <div class="space-y-6 lg:col-span-7">
+                    <div class="inline-flex flex-wrap items-center gap-2.5 font-mono text-xs text-paper-400">
+                        <span class="inline-flex items-center gap-2 rounded-full border border-craft-sage/25 bg-craft-sage/10 px-3 py-1 text-craft-sage">
+                            <span class="size-2 rounded-full bg-craft-sage animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
+                            <span id="cfg-availability">Open for 1 or 2 new projects right now</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-ink-800 bg-ink-900/90 px-2.5 py-1 text-paper-400">
+                            <span id="cfg-location">Dhaka, BD (UTC+6)</span>
+                            <span aria-hidden="true" class="text-ink-700">·</span>
+                            <time id="dhaka-local-time" class="tabular-nums text-paper-300" title="Current local time in Dhaka">--:--</time>
+                        </span>
+                    </div>
+
+                    <h1 id="hero-heading" class="text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-paper-100 sm:text-5xl lg:text-[54px]">
+                        <span id="cfg-hero-p1">I write custom software,</span>
+                        <span id="cfg-hero-serif" class="block bg-gradient-to-r from-amber-300 via-craft-amber to-craft-copper bg-clip-text font-serif font-normal italic text-transparent sm:inline"> Telegram bots and backend tools </span>
+                        <span id="cfg-hero-p2">that actually stay running.</span>
+                    </h1>
+
+                    <p id="cfg-hero-story" class="max-w-2xl text-pretty text-base leading-relaxed text-paper-400 sm:text-lg">
+                        Hey, I'm the person behind drkingbd.cc. Most of my days go into building Telegram bots, backend APIs, payment glue, and setting up clean Linux servers.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a id="cfg-hero-tg-btn" href="https://t.me/drkingbd" target="_blank" rel="noopener noreferrer" class="group inline-flex min-h-12 touch-manipulation items-center gap-2.5 rounded-xl bg-gradient-to-b from-amber-400 to-craft-amber px-6 py-3 text-sm font-bold text-ink-950 shadow-amber-glow transition duration-200 ease-craft hover:from-amber-300 hover:to-amber-400 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper-100 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 sm:text-base">
+                            <i aria-hidden="true" class="fa-brands fa-telegram text-lg"></i>
+                            <span id="cfg-hero-cta1">Chat on Telegram</span>
+                            <span aria-hidden="true" class="font-mono text-xs opacity-80 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none">→</span>
+                        </a>
+
+                        <a href="#order" class="inline-flex min-h-12 touch-manipulation items-center gap-2 rounded-xl border border-ink-700 bg-ink-900 px-5 py-3 text-sm font-semibold text-paper-100 transition duration-200 ease-craft hover:border-paper-500/50 hover:bg-ink-850 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber sm:text-base">
+                            <i aria-hidden="true" class="fa-solid fa-clipboard-list text-xs text-craft-amber"></i>
+                            <span id="cfg-hero-cta2">Estimate a project</span>
+                        </a>
+
+                        <button type="button" onclick="copyText(siteConfig.meta.telegramUrl, 'Copied ' + siteConfig.meta.telegramUrl)" aria-label="Copy Telegram link" title="Copy Telegram Link" class="inline-flex size-12 touch-manipulation items-center justify-center rounded-xl border border-ink-700 bg-ink-900 text-paper-400 transition duration-200 hover:border-craft-amber/40 hover:bg-ink-850 hover:text-paper-100 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                            <i aria-hidden="true" class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <!-- Craftsman Principles -->
+                    <ul id="cfg-principles" class="flex flex-wrap gap-x-6 gap-y-2.5 border-t border-paper-100/10 pt-5 font-mono text-xs text-paper-400">
+                        <!-- Populated from config.json -->
+                    </ul>
+                </div>
+
+                <!-- Right Quick Overview Card (5 cols) -->
+                <aside aria-label="Developer Quick Overview" class="relative isolate lg:col-span-5">
+                    <div aria-hidden="true" class="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-tr from-craft-amber/15 via-transparent to-craft-tg/15 blur-3xl"></div>
+
+                    <div class="overflow-hidden rounded-2xl border border-paper-100/10 bg-card-surface shadow-craft ring-1 ring-inset ring-white/5 backdrop-blur-md">
+                        <!-- Spec Header -->
+                        <div class="flex items-center justify-between border-b border-dashed border-paper-100/10 bg-ink-950/70 px-5 py-4 font-mono text-xs">
+                            <div class="flex items-center gap-2.5">
+                                <span aria-hidden="true" class="flex size-7 items-center justify-center rounded-lg border border-craft-amber/30 bg-craft-amber/10 text-craft-amber">
+                                    <i class="fa-solid fa-compass-drafting text-[11px]"></i>
+                                </span>
+                                <span id="cfg-dossier-label" class="font-semibold tracking-wider text-paper-200">QUICK OVERVIEW</span>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-craft-sage/30 bg-craft-sage/10 px-2.5 py-0.5 text-[10px] font-semibold text-craft-sage">
+                                <span class="size-1.5 rounded-full bg-craft-sage" aria-hidden="true"></span>
+                                <span id="cfg-dossier-status">AVAILABLE</span>
+                            </span>
+                        </div>
+
+                        <!-- Spec Key-Value List -->
+                        <dl id="cfg-dossier-rows" class="divide-y divide-paper-100/5 px-5 py-1 text-xs sm:text-sm">
+                            <!-- Populated from config.json -->
+                        </dl>
+
+                        <!-- Spec Footer -->
+                        <div class="flex items-center justify-between gap-3 border-t border-paper-100/10 bg-ink-950/60 px-5 py-3.5">
+                            <p id="cfg-dossier-footnote" class="text-xs leading-relaxed text-paper-400">
+                                I work solo, so you always know who is writing and deploying your code.
+                            </p>
+                            <a href="#order" class="shrink-0 font-mono text-xs font-semibold text-craft-amber underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                                Price it →
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Handcrafted Field Notes / Stats Grid -->
+            <div id="cfg-stats-grid" class="mt-14 grid grid-cols-1 gap-4 border-t border-paper-100/10 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+                <!-- Populated from config.json -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             01 // WHAT WE DO SECTION
+        ====================================================================== -->
+        <section id="services" aria-labelledby="cfg-srv-title" class="scroll-mt-24 border-b border-paper-100/10 py-16 sm:py-20 lg:py-24">
+            <div class="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                <div class="space-y-2">
+                    <p id="cfg-srv-kicker" class="font-mono text-xs uppercase tracking-widest text-craft-amber">
+                        01 / WHAT I DO
+                    </p>
+                    <h2 id="cfg-srv-title" class="text-balance text-3xl font-extrabold tracking-tight text-paper-100 sm:text-4xl">
+                        Useful software, built the straightforward way.
+                    </h2>
+                </div>
+                <p id="cfg-srv-subtitle" class="max-w-md text-pretty text-sm leading-relaxed text-paper-400">
+                    I like keeping things simple and easy to maintain. Tell me what problem you're trying to fix and we'll pick the right tools for it.
+                </p>
+            </div>
+
+            <!-- Service Cards Grid -->
+            <div id="cfg-services-grid" class="grid auto-rows-fr grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Populated dynamically from config.json -->
+            </div>
+
+            <!-- Accessible Service Tracks & Pricing Table -->
+            <div class="mt-12">
+                <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-paper-300">
+                        Rough Pricing &amp; Turnaround
+                    </h3>
+                    <span class="font-mono text-[11px] text-paper-500">Ballpark figures to give you an idea</span>
+                </div>
+
+                <div tabindex="0" role="region" aria-label="Rough pricing and turnaround table" class="overflow-x-auto overscroll-x-contain rounded-2xl border border-paper-100/10 bg-ink-900/75 shadow-craft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                    <table class="w-full min-w-[640px] table-auto border-collapse text-left text-sm">
+                        <caption id="cfg-sla-caption" class="caption-bottom border-t border-paper-100/5 bg-ink-950/60 px-5 py-3 text-left font-mono text-[11px] text-paper-500">
+                            Rough starting prices and timelines. The exact quote depends on what your project actually needs.
+                        </caption>
+                        <thead class="border-b border-paper-100/10 bg-ink-950/80 font-mono text-[11px] uppercase tracking-wider text-paper-400">
+                            <tr>
+                                <th scope="col" class="px-5 py-3.5 font-semibold">Project Type</th>
+                                <th scope="col" class="px-5 py-3.5 font-semibold">Usual Time</th>
+                                <th scope="col" class="px-5 py-3.5 font-semibold">Starts Around</th>
+                                <th scope="col" class="px-5 py-3.5 font-semibold">After Launch</th>
+                                <th scope="col" class="px-5 py-3.5 font-semibold text-right">What You Get</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cfg-sla-tbody" class="divide-y divide-paper-100/5">
+                            <!-- Populated from config.json -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             02 // PROJECTS SECTION
+        ====================================================================== -->
+        <section id="projects" aria-labelledby="cfg-proj-title" class="scroll-mt-24 border-b border-paper-100/10 py-16 sm:py-20 lg:py-24">
+            <div class="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <div class="space-y-2">
+                    <p id="cfg-proj-kicker" class="font-mono text-xs uppercase tracking-widest text-craft-amber">
+                        02 / RECENT WORK
+                    </p>
+                    <h2 id="cfg-proj-title" class="text-balance text-3xl font-extrabold tracking-tight text-paper-100 sm:text-4xl">
+                        A few things I've built lately.
+                    </h2>
+                    <p id="cfg-proj-subtitle" class="max-w-xl text-pretty text-sm leading-relaxed text-paper-400">
+                        Most client work is private so I can't share names or links, but here are four real setups I put together recently.
+                    </p>
+                </div>
+
+                <!-- Accessible Filter Controls with Dynamic Counts -->
+                <div role="group" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+                    <button type="button" onclick="filterProjects('all')" data-filter="all" aria-pressed="true" class="proj-filter-btn inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-ink-700 bg-ink-900 px-3.5 py-2 font-mono text-xs text-paper-400 transition duration-200 hover:border-paper-500/40 hover:text-paper-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber aria-[pressed=true]:border-paper-100 aria-[pressed=true]:bg-paper-100 aria-[pressed=true]:font-semibold aria-[pressed=true]:text-ink-950">
+                        <span>Everything</span>
+                        <span data-filter-count="all" class="tabular-nums opacity-70"></span>
+                    </button>
+                    <button type="button" onclick="filterProjects('telegram')" data-filter="telegram" aria-pressed="false" class="proj-filter-btn inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-ink-700 bg-ink-900 px-3.5 py-2 font-mono text-xs text-paper-400 transition duration-200 hover:border-paper-500/40 hover:text-paper-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber aria-[pressed=true]:border-paper-100 aria-[pressed=true]:bg-paper-100 aria-[pressed=true]:font-semibold aria-[pressed=true]:text-ink-950">
+                        <span>Telegram &amp; Bots</span>
+                        <span data-filter-count="telegram" class="tabular-nums opacity-70"></span>
+                    </button>
+                    <button type="button" onclick="filterProjects('web')" data-filter="web" aria-pressed="false" class="proj-filter-btn inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-ink-700 bg-ink-900 px-3.5 py-2 font-mono text-xs text-paper-400 transition duration-200 hover:border-paper-500/40 hover:text-paper-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber aria-[pressed=true]:border-paper-100 aria-[pressed=true]:bg-paper-100 aria-[pressed=true]:font-semibold aria-[pressed=true]:text-ink-950">
+                        <span>Web Apps</span>
+                        <span data-filter-count="web" class="tabular-nums opacity-70"></span>
+                    </button>
+                    <button type="button" onclick="filterProjects('infra')" data-filter="infra" aria-pressed="false" class="proj-filter-btn inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-ink-700 bg-ink-900 px-3.5 py-2 font-mono text-xs text-paper-400 transition duration-200 hover:border-paper-500/40 hover:text-paper-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber aria-[pressed=true]:border-paper-100 aria-[pressed=true]:bg-paper-100 aria-[pressed=true]:font-semibold aria-[pressed=true]:text-ink-950">
+                        <span>Servers</span>
+                        <span data-filter-count="infra" class="tabular-nums opacity-70"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="projects-grid" aria-live="polite" class="grid auto-rows-fr grid-cols-1 gap-6 md:grid-cols-2">
+                <!-- Populated from config.json -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             03 // ORDER FORM SECTION
+        ====================================================================== -->
+        <section id="order" aria-labelledby="cfg-ord-title" class="scroll-mt-24 border-b border-paper-100/10 py-16 sm:py-20 lg:py-24">
+            <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                <div class="space-y-2">
+                    <p id="cfg-ord-kicker" class="font-mono text-xs uppercase tracking-widest text-craft-amber">
+                        03 / START AN ORDER
+                    </p>
+                    <h2 id="cfg-ord-title" class="text-balance text-3xl font-extrabold tracking-tight text-paper-100 sm:text-4xl">
+                        Put together a quick project brief.
+                    </h2>
+                </div>
+                <p id="cfg-ord-subtitle" class="max-w-md text-pretty text-sm leading-relaxed text-paper-400">
+                    Pick what sounds closest to what you need, add a few notes, and send it over to my Telegram. Nothing is set in stone until we chat.
+                </p>
+            </div>
+
+            <form id="order-form" onsubmit="handleOrderSubmit(event)" novalidate class="grid grid-cols-1 gap-8 rounded-2xl border border-paper-100/10 bg-card-surface p-6 shadow-craft ring-1 ring-inset ring-white/5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10">
+                <!-- Left Order Controls -->
+                <div class="space-y-7 lg:col-span-7">
+                    <!-- Client Details -->
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                            <label for="order-name" class="mb-2 block font-mono text-xs uppercase tracking-wider text-paper-400">1. Your name</label>
+                            <input id="order-name" name="name" type="text" autocomplete="name" oninput="updateLiveBriefPreview()" placeholder="What should I call you?" class="w-full rounded-xl border border-ink-700 bg-ink-950/85 px-4 py-3 text-sm text-paper-100 placeholder-paper-500 caret-craft-amber transition duration-200 focus:border-craft-amber focus:outline-none focus:ring-2 focus:ring-craft-amber/20">
+                        </div>
+                        <div>
+                            <label for="order-contact" class="mb-2 block font-mono text-xs uppercase tracking-wider text-paper-400">2. Telegram or email</label>
+                            <input id="order-contact" name="contact" type="text" oninput="updateLiveBriefPreview()" placeholder="@yourhandle" class="w-full rounded-xl border border-ink-700 bg-ink-950/85 px-4 py-3 text-sm text-paper-100 placeholder-paper-500 caret-craft-amber transition duration-200 focus:border-craft-amber focus:outline-none focus:ring-2 focus:ring-craft-amber/20">
+                        </div>
+                    </div>
+
+                    <!-- Service Selection (Accessible Native Radio Group + Tailwind has-[:checked]) -->
+                    <fieldset>
+                        <legend class="mb-3 block font-mono text-xs uppercase tracking-wider text-paper-400">3. What are we building?</legend>
+                        <div id="arch-options" class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            <!-- Populated from config.json -->
+                        </div>
+                    </fieldset>
+
+                    <!-- Extra Features (Accessible Native Checkboxes + Tailwind has-[:checked]) -->
+                    <fieldset>
+                        <legend class="mb-3 block font-mono text-xs uppercase tracking-wider text-paper-400">4. Anything else to include?</legend>
+                        <div id="addon-options" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                            <!-- Populated from config.json -->
+                        </div>
+                    </fieldset>
+
+                    <!-- Delivery Speed Slider -->
+                    <div class="rounded-xl border border-ink-800 bg-ink-950/70 p-4">
+                        <div class="mb-2.5 flex items-center justify-between font-mono text-xs">
+                            <label for="priority-slider" class="uppercase tracking-wider text-paper-400">5. How soon do you need it?</label>
+                            <span id="priority-label" class="font-semibold text-craft-amber">Normal speed</span>
+                        </div>
+                        <input id="priority-slider" type="range" min="1" max="3" step="1" value="2" aria-valuetext="Normal speed" oninput="updateEstimate()" class="h-2 w-full cursor-pointer rounded-lg bg-ink-800 accent-craft-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950">
+                        <div class="mt-2 flex justify-between font-mono text-[11px] text-paper-500">
+                            <span>No rush (-10%)</span>
+                            <span>Normal speed</span>
+                            <span>Rush job (+25%)</span>
+                        </div>
+                    </div>
+
+                    <!-- Project Notes -->
+                    <div>
+                        <div class="mb-2 flex items-center justify-between">
+                            <label for="order-notes" class="block font-mono text-xs uppercase tracking-wider text-paper-400">6. Tell me a bit about the project</label>
+                            <button type="button" onclick="resetOrderForm()" class="font-mono text-[11px] text-paper-500 underline-offset-4 transition hover:text-paper-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                                Clear brief
+                            </button>
+                        </div>
+                        <textarea id="order-notes" rows="3" oninput="updateLiveBriefPreview()" placeholder="Give me the short version of what you want built, any examples you like, or features that matter most..." class="w-full resize-y rounded-xl border border-ink-700 bg-ink-950/85 px-4 py-3 text-sm text-paper-100 placeholder-paper-500 caret-craft-amber transition duration-200 focus:border-craft-amber focus:outline-none focus:ring-2 focus:ring-craft-amber/20"></textarea>
+                    </div>
+                </div>
+
+                <!-- Right Live Itemized Order Receipt Table -->
+                <div class="flex flex-col justify-between rounded-2xl border border-ink-800 bg-ink-950/90 p-5 font-mono shadow-inner sm:p-6 lg:col-span-5">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-dashed border-ink-700 pb-3.5 text-xs">
+                            <span class="font-semibold tracking-wider text-paper-200">ROUGH ESTIMATE</span>
+                            <span id="est-domain-tag" class="rounded-md border border-ink-800 bg-ink-900 px-2 py-0.5 text-[10px] text-paper-400">drkingbd.cc</span>
+                        </div>
+
+                        <!-- Semantic Line-Item Table -->
+                        <div class="mt-4 overflow-x-auto" aria-live="polite">
+                            <table class="w-full border-collapse text-left text-xs">
+                                <thead class="border-b border-ink-800 text-[10px] uppercase tracking-wider text-paper-500">
+                                    <tr>
+                                        <th scope="col" class="pb-2 font-medium">Included</th>
+                                        <th scope="col" class="pb-2 text-right font-medium">Est.</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="receipt-tbody" class="divide-y divide-ink-800/70">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                                <tfoot class="border-t border-dashed border-ink-700">
+                                    <tr>
+                                        <td class="pt-3 text-[11px] text-paper-400">Timeline pace</td>
+                                        <td id="summary-pace-delta" class="pt-3 text-right text-[11px] tabular-nums text-paper-300">Normal (0%)</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <!-- Delivery & Total Highlight Cards -->
+                        <div class="mt-5 grid grid-cols-2 gap-3 border-t border-dashed border-ink-700 pt-5">
+                            <div class="rounded-xl border border-ink-800 bg-ink-900/90 p-3.5">
+                                <div class="text-[10px] uppercase tracking-wider text-paper-500">Rough Time</div>
+                                <div id="summary-days" class="mt-1 text-lg font-bold tabular-nums text-paper-100">~9 Days</div>
+                            </div>
+                            <div class="rounded-xl border border-craft-amber/30 bg-craft-amber/10 p-3.5">
+                                <div class="text-[10px] uppercase tracking-wider text-craft-amber/80">Rough Total</div>
+                                <div id="summary-cost" class="mt-1 text-lg font-bold tabular-nums text-craft-amber">$560</div>
+                            </div>
+                        </div>
+
+                        <!-- Expandable Live Telegram Message Preview -->
+                        <details class="group mt-5 rounded-xl border border-ink-800 bg-ink-900/70">
+                            <summary class="flex cursor-pointer list-none items-center justify-between px-3.5 py-2.5 text-[11px] text-paper-300 transition hover:text-paper-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                                <span>Preview message before sending</span>
+                                <i aria-hidden="true" class="fa-solid fa-chevron-down text-[10px] text-paper-500 transition-transform duration-200 group-open:rotate-180"></i>
+                            </summary>
+                            <pre id="order-message-preview" class="max-h-40 overflow-auto whitespace-pre-wrap break-words border-t border-ink-800 px-3.5 py-3 text-[11px] leading-relaxed text-paper-400"></pre>
+                        </details>
+                    </div>
+
+                    <div class="mt-6 space-y-2.5 border-t border-dashed border-ink-700 pt-5">
+                        <button type="submit" class="inline-flex min-h-12 w-full touch-manipulation items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-amber-400 to-craft-amber px-4 py-3 font-sans text-sm font-bold text-ink-950 shadow-amber-glow transition duration-200 ease-craft hover:from-amber-300 hover:to-amber-400 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper-100">
+                            <i aria-hidden="true" class="fa-brands fa-telegram text-base"></i>
+                            <span>Copy Brief &amp; Open Telegram</span>
+                        </button>
+                        <button type="button" onclick="copyOrderBriefOnly()" class="inline-flex min-h-10 w-full touch-manipulation items-center justify-center gap-2 rounded-xl border border-ink-700 bg-ink-900 px-4 py-2 font-sans text-xs font-semibold text-paper-200 transition hover:border-paper-500/40 hover:bg-ink-850 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                            <i aria-hidden="true" class="fa-regular fa-copy text-xs text-paper-400"></i>
+                            <span>Just copy brief to clipboard</span>
+                        </button>
+                        <p class="pt-0.5 text-center text-[11px] text-paper-500">
+                            Copies your notes so you can paste them straight to <span id="order-tg-handle">@drkingbd</span>
+                        </p>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- =====================================================================
+             04 // CONTACT SECTION
+        ====================================================================== -->
+        <section id="contact" aria-labelledby="cfg-con-title" class="scroll-mt-24 py-16 sm:py-20 lg:py-24">
+            <div class="rounded-2xl border border-paper-100/10 bg-card-surface p-6 shadow-craft ring-1 ring-inset ring-white/5 sm:p-10 lg:p-12">
+                <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+
+                    <div class="space-y-5 lg:col-span-7">
+                        <p id="cfg-con-kicker" class="font-mono text-xs uppercase tracking-widest text-craft-sage">
+                            04 / CONTACT
+                        </p>
+                        <h2 id="cfg-con-title" class="text-balance text-3xl font-extrabold leading-tight tracking-tight text-paper-100 sm:text-4xl">
+                            Got an idea or a quick question? Message me on Telegram.
+                        </h2>
+                        <p id="cfg-con-subtitle" class="max-w-xl text-pretty text-sm leading-relaxed text-paper-400 sm:text-base">
+                            Just drop a message with what you're thinking. No awkward sales calls, just a normal chat with the developer who'll actually build it.
+                        </p>
+
+                        <div class="grid grid-cols-1 gap-3.5 pt-2 sm:grid-cols-2">
+                            <!-- Telegram Card -->
+                            <div class="flex items-center justify-between gap-3 rounded-xl border border-ink-800 bg-ink-950/90 p-4 transition duration-200 hover:border-craft-tg/40">
+                                <div class="flex min-w-0 items-center gap-3">
+                                    <div aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-craft-tg/30 bg-craft-tg/15 text-lg text-craft-tg">
+                                        <i class="fa-brands fa-telegram"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="font-mono text-[10px] uppercase tracking-wider text-paper-500">Telegram</div>
+                                        <a id="cfg-contact-tg" href="https://t.me/drkingbd" target="_blank" rel="noopener noreferrer" class="block truncate font-mono text-sm font-bold text-paper-100 underline-offset-4 transition hover:text-craft-tg hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                                            t.me/drkingbd
+                                        </a>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="copyText(siteConfig.meta.telegramUrl, 'Copied Telegram link!')" aria-label="Copy Telegram URL" title="Copy Telegram Link" class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-ink-850 text-paper-400 transition hover:bg-ink-800 hover:text-paper-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                                    <i aria-hidden="true" class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                            </div>
+
+                            <!-- Web Domain Card -->
+                            <div class="flex items-center justify-between gap-3 rounded-xl border border-ink-800 bg-ink-950/90 p-4 transition duration-200 hover:border-craft-amber/40">
+                                <div class="flex min-w-0 items-center gap-3">
+                                    <div aria-hidden="true" class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-craft-amber/30 bg-craft-amber/15 text-lg text-craft-amber">
+                                        <i class="fa-solid fa-globe"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="font-mono text-[10px] uppercase tracking-wider text-paper-500">Website</div>
+                                        <div id="cfg-contact-domain" class="truncate font-mono text-sm font-bold text-paper-100 select-all">
+                                            drkingbd.cc
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="copyText(siteConfig.meta.domainUrl, 'Copied website link!')" aria-label="Copy website domain URL" title="Copy Domain URL" class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-ink-850 text-paper-400 transition hover:bg-ink-800 hover:text-paper-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                                    <i aria-hidden="true" class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Quick Contact Form -->
+                    <form id="quick-contact-form" onsubmit="handleQuickMessageSubmit(event)" novalidate class="lg:col-span-5">
+                        <div class="space-y-4 rounded-2xl border border-ink-800 bg-ink-950/90 p-6">
+                            <div class="flex items-center justify-between border-b border-ink-800 pb-3">
+                                <span class="font-mono text-xs font-semibold text-paper-200">Quick Note</span>
+                                <span id="cfg-quick-tg-badge" class="font-mono text-[11px] text-craft-amber">→ @drkingbd</span>
+                            </div>
+
+                            <div>
+                                <label for="quick-name" class="mb-1.5 block font-mono text-xs text-paper-400">Your name or @handle</label>
+                                <input id="quick-name" type="text" placeholder="e.g. Tariq or @tariq" class="w-full rounded-xl border border-ink-700 bg-ink-900 px-3.5 py-2.5 text-sm text-paper-100 placeholder-paper-500 caret-craft-amber transition focus:border-craft-amber focus:outline-none focus:ring-2 focus:ring-craft-amber/20">
+                            </div>
+
+                            <div>
+                                <label for="quick-msg" class="mb-1.5 block font-mono text-xs text-paper-400">What's on your mind?</label>
+                                <textarea id="quick-msg" rows="3" required aria-describedby="quick-msg-error" oninput="clearQuickError()" placeholder="Hey, I want to build a bot that..." class="w-full resize-y rounded-xl border border-ink-700 bg-ink-900 px-3.5 py-2.5 text-sm text-paper-100 placeholder-paper-500 caret-craft-amber transition focus:border-craft-amber focus:outline-none focus:ring-2 focus:ring-craft-amber/20"></textarea>
+                                <p id="quick-msg-error" role="alert" class="mt-1.5 hidden font-mono text-[11px] text-craft-copper">Write a quick line first so there's something to send.</p>
+                            </div>
+
+                            <button type="submit" class="inline-flex min-h-11 w-full touch-manipulation items-center justify-center gap-2 rounded-xl bg-paper-100 px-4 py-3 text-sm font-bold text-ink-950 shadow-sm transition duration-200 hover:bg-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                                <i aria-hidden="true" class="fa-brands fa-telegram text-base text-craft-tg"></i>
+                                <span>Copy Note &amp; Open Telegram</span>
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="border-t border-paper-100/10 bg-ink-950/90 px-4 py-10 text-paper-500 sm:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 font-mono text-xs sm:flex-row">
+            <div class="flex items-center gap-2.5">
+                <span class="rounded-md border border-ink-800 bg-ink-900 px-2 py-0.5 font-bold text-craft-amber">dk/</span>
+                <span id="cfg-footer-copy">Built by hand at drkingbd.cc</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-5">
+                <button type="button" onclick="toggleJsonModal(true, this)" class="rounded px-1.5 py-1 transition hover:text-craft-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">{ } Edit config.json</button>
+                <button type="button" onclick="downloadConfigJson()" class="rounded px-1.5 py-1 transition hover:text-craft-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">Download JSON</button>
+                <a id="cfg-footer-tg" href="https://t.me/drkingbd" target="_blank" rel="noopener noreferrer" class="rounded px-1.5 py-1 text-craft-tg underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                    https://t.me/drkingbd
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         APPLICATION ENGINE (Zero Cold-Start Render, Warm JSON Worker, A11y)
+    ====================================================================== -->
+    <script>
+        const STORAGE_KEY = 'drkingbd_site_config_v3';
+
+        let defaultConfig = {};
+        let siteConfig = {};
+        let selectedArchIndex = 0;
+        let currentProjectFilter = 'all';
+        let lastModalTrigger = null;
+        let jsonValidateTimer = null;
+        let jsonIsValid = true;
+        let dhakaClockInterval = null;
+
+        /* ----------------------------------------------------------
+           0. WARM INLINE WEB WORKER FOR NON-BLOCKING JSON PROCESSING
+              Keeps the main thread silky smooth for JSON parse/format
+              with automatic graceful fallback if Workers are blocked.
+        ---------------------------------------------------------- */
+        const JsonWorkerService = (() => {
+            let worker = null;
+            let workerUrl = null;
+            let reqCounter = 0;
+            const pending = new Map();
+
+            function init() {
+                if (worker || typeof Worker === 'undefined' || typeof Blob === 'undefined') return;
+                try {
+                    const workerSrc = `
+                        self.onmessage = function(e) {
+                            const { id, action, payload } = e.data;
+                            try {
+                                const parsed = JSON.parse(payload);
+                                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                                    throw new Error('Root config must be a JSON object.');
+                                }
+                                const formatted = action === 'format' ? JSON.stringify(parsed, null, 2) : null;
+                                self.postMessage({ id, ok: true, parsed, formatted });
+                            } catch (err) {
+                                self.postMessage({ id, ok: false, error: err && err.message ? err.message : 'Invalid JSON' });
+                            }
+                        };
+                    `;
+                    const blob = new Blob([workerSrc], { type: 'application/javascript' });
+                    workerUrl = URL.createObjectURL(blob);
+                    worker = new Worker(workerUrl);
+
+                    worker.onmessage = (e) => {
+                        const { id, ok, parsed, formatted, error } = e.data || {};
+                        const job = pending.get(id);
+                        if (!job) return;
+                        pending.delete(id);
+                        if (ok) job.resolve({ parsed, formatted });
+                        else job.reject(new Error(error));
+                    };
+
+                    worker.onerror = () => {
+                        // Terminate broken worker and fall back to main thread seamlessly
+                        teardown();
+                        pending.forEach(job => job.reject(new Error('Worker fallback')));
+                        pending.clear();
+                    };
+                } catch (err) {
+                    worker = null;
+                }
+            }
+
+            function process(action, payload) {
+                init();
+                if (!worker) {
+                    return new Promise((resolve, reject) => {
+                        try {
+                            const parsed = JSON.parse(payload);
+                            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                                throw new Error('Root config must be a JSON object.');
+                            }
+                            const formatted = action === 'format' ? JSON.stringify(parsed, null, 2) : null;
+                            resolve({ parsed, formatted });
+                        } catch (err) {
+                            reject(err);
+                        }
+                    });
+                }
+
+                return new Promise((resolve, reject) => {
+                    const id = ++reqCounter;
+                    pending.set(id, { resolve, reject });
+                    worker.postMessage({ id, action, payload });
+                }).catch((err) => {
+                    if (err && err.message === 'Worker fallback') {
+                        return process(action, payload);
+                    }
+                    throw err;
+                });
+            }
+
+            function teardown() {
+                if (worker) {
+                    try { worker.terminate(); } catch (_) {}
+                    worker = null;
+                }
+                if (workerUrl) {
+                    try { URL.revokeObjectURL(workerUrl); } catch (_) {}
+                    workerUrl = null;
+                }
+            }
+
+            return {
+                warm: init,
+                parse: (text) => process('parse', text),
+                format: (text) => process('format', text),
+                teardown,
+            };
+        })();
+
+        /* ----------------------------------------------------------
+           1. SECURITY & SCHEMA RESILIENCE HELPERS
+        ---------------------------------------------------------- */
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+            }[m]));
+        }
+
+        function sanitizeUrl(url, fallback = '#') {
+            if (typeof url !== 'string') return fallback;
+            const trimmed = url.trim();
+            if (!trimmed) return fallback;
+            if (trimmed.startsWith('#') || trimmed.startsWith('/')) return trimmed;
+            try {
+                const parsed = new URL(trimmed, window.location.origin);
+                if (['https:', 'http:', 'mailto:'].includes(parsed.protocol)) {
+                    return parsed.href;
+                }
+            } catch (_) {
+                return fallback;
+            }
+            return fallback;
+        }
+
+        function sanitizeIconClass(iconStr, fallback = 'fa-solid fa-code') {
+            if (typeof iconStr !== 'string') return fallback;
+            const clean = iconStr.trim();
+            return /^[a-z0-9\s-]+$/i.test(clean) ? clean : fallback;
+        }
+
+        function safeNumber(val, fallback = 0) {
+            const num = Number(val);
+            return Number.isFinite(num) ? num : fallback;
+        }
+
+        function deepMergeWithDefaults(base, override) {
+            if (!override || typeof override !== 'object' || Array.isArray(override)) {
+                return structuredCloneSafe(base);
+            }
+            const result = structuredCloneSafe(base);
+            for (const key of Object.keys(override)) {
+                const val = override[key];
+                if (val === undefined || val === null) continue;
+                if (
+                    typeof val === 'object' &&
+                    !Array.isArray(val) &&
+                    typeof result[key] === 'object' &&
+                    result[key] !== null &&
+                    !Array.isArray(result[key])
+                ) {
+                    result[key] = deepMergeWithDefaults(result[key], val);
+                } else {
+                    result[key] = structuredCloneSafe(val);
+                }
+            }
+            return result;
+        }
+
+        function structuredCloneSafe(obj) {
+            try {
+                return JSON.parse(JSON.stringify(obj));
+            } catch (_) {
+                return obj;
+            }
+        }
+
+        function setText(id, val) {
+            const el = document.getElementById(id);
+            if (el && val !== undefined && val !== null) el.textContent = String(val);
+        }
+
+        function setHref(id, val, fallback = '#') {
+            const el = document.getElementById(id);
+            if (el) el.href = sanitizeUrl(val, fallback);
+        }
+
+        /* ----------------------------------------------------------
+           2. ZERO COLD-START INITIALIZATION
+              1) Render embedded config immediately (0ms wait)
+              2) Apply saved localStorage override if present
+              3) Fetch ./config.json asynchronously with 1500ms timeout
+        ---------------------------------------------------------- */
+        function initSiteConfig() {
+            const embeddedEl = document.getElementById('site-config');
+            try {
+                defaultConfig = JSON.parse(embeddedEl.textContent.trim());
+            } catch (err) {
+                defaultConfig = { meta: { domain: 'drkingbd.cc', title: 'DrKingBD', telegramHandle: '@drkingbd', telegramUrl: 'https://t.me/drkingbd' }, hero: {}, orderForm: {} };
+            }
+
+            // Check localStorage first for instant saved edits
+            let loadedFromLocal = false;
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsedSaved = JSON.parse(saved);
+                    siteConfig = deepMergeWithDefaults(defaultConfig, parsedSaved);
+                    loadedFromLocal = true;
+                } else {
+                    siteConfig = structuredCloneSafe(defaultConfig);
+                }
+            } catch (_) {
+                siteConfig = structuredCloneSafe(defaultConfig);
+            }
+
+            // Paint immediately with zero network blocking
+            renderAllFromConfig();
+            startDhakaClock();
+            initScrollSpyAndProgress();
+            bindJsonLiveValidation();
+
+            // Warm up JSON worker during idle time so modal feels instantaneous
+            if ('requestIdleCallback' in window) {
+                window.requestIdleCallback(() => JsonWorkerService.warm(), { timeout: 2000 });
+            } else {
+                setTimeout(() => JsonWorkerService.warm(), 800);
+            }
+
+            // Non-blocking background check for external ./config.json (only if no local override)
+            if (!loadedFromLocal && window.location.protocol !== 'file:') {
+                fetchExternalConfig();
+            }
+        }
+
+        async function fetchExternalConfig() {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 1500);
+            try {
+                const response = await fetch('./config.json', {
+                    cache: 'no-store',
+                    signal: controller.signal,
+                });
+                if (response.ok) {
+                    const externalJson = await response.json();
+                    siteConfig = deepMergeWithDefaults(defaultConfig, externalJson);
+                    renderAllFromConfig();
+                    showToast('Loaded external config.json', 'sage');
+                }
+            } catch (_) {
+                // Silent fallback: embedded config is already rendered
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        /* ----------------------------------------------------------
+           3. LIVE DHAKA LOCAL CLOCK (UTC+6)
+        ---------------------------------------------------------- */
+        function startDhakaClock() {
+            const el = document.getElementById('dhaka-local-time');
+            if (!el) return;
+
+            const updateClock = () => {
+                try {
+                    const now = new Date();
+                    const formatted = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'Asia/Dhaka',
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        hour12: true,
+                    }).format(now);
+                    el.textContent = formatted;
+                    el.setAttribute('datetime', now.toISOString());
+                } catch (_) {
+                    el.textContent = 'UTC+6';
+                }
+            };
+
+            updateClock();
+            if (dhakaClockInterval) clearInterval(dhakaClockInterval);
+            dhakaClockInterval = setInterval(updateClock, 30000);
+        }
+
+        /* ----------------------------------------------------------
+           4. RENDER ENTIRE PAGE FROM siteConfig OBJECT
+        ---------------------------------------------------------- */
+        function renderAllFromConfig() {
+            const c = siteConfig;
+            const meta = c.meta || {};
+            const hero = c.hero || {};
+
+            // Meta & Header
+            document.title = `${meta.domain || 'drkingbd.cc'} - ${meta.role || 'Developer'}`;
+            setText('cfg-brand-title', meta.title);
+            setText('cfg-brand-domain', meta.domain);
+            setText('cfg-brand-role', meta.role);
+            setText('cfg-nav-tg-handle', meta.telegramHandle);
+            setHref('cfg-nav-tg', meta.telegramUrl, 'https://t.me/drkingbd');
+            setText('cfg-mobile-tg-handle', meta.telegramHandle);
+            setHref('cfg-mobile-tg', meta.telegramUrl, 'https://t.me/drkingbd');
+
+            // Hero
+            setText('cfg-availability', meta.availability);
+            setText('cfg-location', meta.location);
+            setText('cfg-hero-p1', hero.headlinePart1);
+            setText('cfg-hero-serif', ' ' + (hero.headlineSerif || '') + ' ');
+            setText('cfg-hero-p2', hero.headlinePart2);
+            setText('cfg-hero-story', hero.story);
+            setText('cfg-hero-cta1', hero.primaryCta);
+            setText('cfg-hero-cta2', hero.secondaryCta);
+            setHref('cfg-hero-tg-btn', meta.telegramUrl, 'https://t.me/drkingbd');
+
+            // Hero Principles
+            const principlesEl = document.getElementById('cfg-principles');
+            if (principlesEl) {
+                principlesEl.innerHTML = (Array.isArray(hero.principles) ? hero.principles : []).map(p => `
+                    <li class="flex items-center gap-2">
+                        <span aria-hidden="true" class="text-craft-amber">✓</span>
+                        <span>${escapeHtml(p)}</span>
+                    </li>
+                `).join('');
+            }
+
+            // Hero Quick Overview Card
+            const dossier = hero.dossier || {};
+            setText('cfg-dossier-label', dossier.label || 'QUICK OVERVIEW');
+            setText('cfg-dossier-status', dossier.status || 'AVAILABLE');
+            setText('cfg-dossier-footnote', dossier.footnote || '');
+            const dossierRowsEl = document.getElementById('cfg-dossier-rows');
+            if (dossierRowsEl) {
+                dossierRowsEl.innerHTML = (Array.isArray(dossier.rows) ? dossier.rows : []).map(row => {
+                    const isUrl = typeof row.value === 'string' && /^https?:\/\//i.test(row.value.trim());
+                    const valHtml = isUrl
+                        ? `<a href="${escapeHtml(sanitizeUrl(row.value))}" target="_blank" rel="noopener noreferrer" class="text-craft-tg underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">${escapeHtml(row.value)}</a>`
+                        : escapeHtml(row.value);
+                    return `
+                        <div class="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                            <dt class="shrink-0 font-mono text-[11px] uppercase tracking-wider text-paper-500">${escapeHtml(row.key)}</dt>
+                            <dd class="font-mono text-xs font-medium text-paper-200 sm:text-right">${valHtml}</dd>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Stats Grid
+            const statsEl = document.getElementById('cfg-stats-grid');
+            if (statsEl) {
+                statsEl.innerHTML = (Array.isArray(c.stats) ? c.stats : []).map(s => `
+                    <div class="rounded-2xl border border-paper-100/10 bg-card-surface p-5 shadow-craft transition duration-200 ease-craft hover:-translate-y-0.5 hover:border-craft-amber/35 hover:shadow-craft-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="font-mono text-[10px] uppercase tracking-wider text-paper-500">${escapeHtml(s.label)}</div>
+                        <div class="mt-1.5 font-mono text-2xl font-extrabold tracking-tight tabular-nums text-paper-100 sm:text-3xl">${escapeHtml(s.value)}</div>
+                        <p class="mt-1.5 text-xs leading-relaxed text-paper-400">${escapeHtml(s.note)}</p>
+                    </div>
+                `).join('');
+            }
+
+            // What I Do Section
+            if (c.servicesSection) {
+                setText('cfg-srv-kicker', c.servicesSection.kicker);
+                setText('cfg-srv-title', c.servicesSection.title);
+                setText('cfg-srv-subtitle', c.servicesSection.subtitle);
+            }
+
+            const accentMap = {
+                tg: 'border-craft-tg/30 bg-craft-tg/10 text-craft-tg',
+                amber: 'border-craft-amber/30 bg-craft-amber/10 text-craft-amber',
+                sage: 'border-craft-sage/30 bg-craft-sage/10 text-craft-sage',
+                copper: 'border-craft-copper/30 bg-craft-copper/10 text-craft-copper',
+            };
+
+            const serviceToArchMap = {
+                'tg-bots': 0,
+                'web-apps': 1,
+                'apis-payments': 2,
+                'automation': 2,
+                'linux-devops': 3,
+                'fixes-audits': 3,
+            };
+
+            const srvGrid = document.getElementById('cfg-services-grid');
+            if (srvGrid) {
+                srvGrid.innerHTML = (Array.isArray(c.services) ? c.services : []).map((srv, idx) => {
+                    const badgeCls = accentMap[srv.accent] || accentMap.amber;
+                    const num = String(idx + 1).padStart(2, '0');
+                    const archTarget = serviceToArchMap[srv.id] ?? 0;
+                    return `
+                        <article class="group/card flex flex-col justify-between rounded-2xl border border-paper-100/10 bg-card-surface p-6 shadow-craft transition duration-200 ease-craft hover:-translate-y-0.5 hover:border-craft-amber/35 hover:shadow-craft-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                            <div>
+                                <div class="mb-5 flex items-center justify-between gap-2">
+                                    <div aria-hidden="true" class="flex size-11 items-center justify-center rounded-xl border ${badgeCls} text-base">
+                                        <i class="${escapeHtml(sanitizeIconClass(srv.icon))}"></i>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-mono text-[10px] tabular-nums text-paper-500">${num}</span>
+                                        <span class="rounded-full border border-ink-700 bg-ink-900 px-2.5 py-0.5 font-mono text-[11px] text-paper-400">
+                                            ${escapeHtml(srv.tag)}
+                                        </span>
+                                    </div>
+                                </div>
+                                <h3 class="mb-2 text-lg font-bold tracking-tight text-paper-100 transition group-hover/card:text-white">${escapeHtml(srv.title)}</h3>
+                                <p class="mb-5 text-pretty text-sm leading-relaxed text-paper-400">${escapeHtml(srv.description)}</p>
+                            </div>
+                            <div class="space-y-2 border-t border-paper-100/10 pt-4 font-mono text-xs">
+                                <div class="text-paper-200">${escapeHtml(srv.stack)}</div>
+                                <div class="flex items-center justify-between gap-2 text-paper-500">
+                                    <span class="truncate">→ ${escapeHtml(srv.deliverable)}</span>
+                                    <button type="button" onclick="jumpToOrderWithContext(${archTarget}, ${escapeHtml(JSON.stringify('Interested in: ' + (srv.title || '')))})" class="shrink-0 rounded px-1 py-0.5 font-semibold text-craft-amber underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                                        Ask <span aria-hidden="true" class="inline-block transition-transform duration-200 group-hover/card:translate-x-0.5 motion-reduce:transform-none">→</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            // Pricing & Turnaround Table
+            if (c.slaMatrix) {
+                setText('cfg-sla-caption', c.slaMatrix.caption);
+                const tbody = document.getElementById('cfg-sla-tbody');
+                if (tbody) {
+                    tbody.innerHTML = (Array.isArray(c.slaMatrix.rows) ? c.slaMatrix.rows : []).map((r, idx) => `
+                        <tr class="odd:bg-ink-950/35 even:bg-ink-900/40 transition-colors hover:bg-ink-850/75">
+                            <th scope="row" class="px-5 py-3.5 font-semibold text-paper-100">${escapeHtml(r.track)}</th>
+                            <td class="px-5 py-3.5 font-mono text-xs tabular-nums text-paper-300">${escapeHtml(r.turnaround)}</td>
+                            <td class="px-5 py-3.5 font-mono text-xs font-semibold tabular-nums text-craft-amber">${escapeHtml(r.starting)}</td>
+                            <td class="px-5 py-3.5 font-mono text-xs text-craft-sage">${escapeHtml(r.warranty)}</td>
+                            <td class="px-5 py-3.5 text-right font-mono text-xs text-paper-400">
+                                <button type="button" onclick="jumpToOrderWithContext(${idx}, ${escapeHtml(JSON.stringify('Looking at: ' + (r.track || '')))})" class="rounded px-1.5 py-0.5 text-paper-300 underline-offset-4 transition hover:text-craft-amber hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                                    ${escapeHtml(r.ownership)}
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            }
+
+            // Projects Section
+            if (c.projectsSection) {
+                setText('cfg-proj-kicker', c.projectsSection.kicker);
+                setText('cfg-proj-title', c.projectsSection.title);
+                setText('cfg-proj-subtitle', c.projectsSection.subtitle);
+            }
+            updateProjectFilterCounts();
+            renderProjects(currentProjectFilter);
+
+            // Order Form Section
+            const orderCfg = c.orderForm || {};
+            setText('cfg-ord-kicker', orderCfg.kicker || '03 / START AN ORDER');
+            setText('cfg-ord-title', orderCfg.title || 'Put together a quick project brief.');
+            setText('cfg-ord-subtitle', orderCfg.subtitle || '');
+            setText('est-domain-tag', meta.domain);
+            setText('order-tg-handle', meta.telegramHandle);
+            renderOrderControls(orderCfg);
+
+            // Contact & Footer
+            if (c.contactSection) {
+                setText('cfg-con-kicker', c.contactSection.kicker);
+                setText('cfg-con-title', c.contactSection.title);
+                setText('cfg-con-subtitle', c.contactSection.subtitle);
+            }
+            setText('cfg-contact-tg', (meta.telegramUrl || 'https://t.me/drkingbd').replace(/^https?:\/\//i, ''));
+            setHref('cfg-contact-tg', meta.telegramUrl, 'https://t.me/drkingbd');
+            setText('cfg-contact-domain', meta.domain);
+            setText('cfg-quick-tg-badge', `→ ${meta.telegramHandle || '@drkingbd'}`);
+            setText('cfg-footer-copy', `${meta.domain || 'drkingbd.cc'} - built by ${meta.title || 'DrKingBD'} (${meta.version || 'v3'})`);
+            setText('cfg-footer-tg', meta.telegramUrl);
+            setHref('cfg-footer-tg', meta.telegramUrl, 'https://t.me/drkingbd');
+        }
+
+        /* ----------------------------------------------------------
+           5. SMART ORDER PRE-SELECTION FROM SERVICE / PROJECT CARDS
+        ---------------------------------------------------------- */
+        function jumpToOrderWithContext(archIndex, contextHint) {
+            const archs = (siteConfig.orderForm && siteConfig.orderForm.architectures) || [];
+            const clampedIndex = Math.max(0, Math.min(archIndex, Math.max(0, archs.length - 1)));
+            selectedArchIndex = clampedIndex;
+
+            const radio = document.querySelector(`input[name="service-arch"][value="${clampedIndex}"]`);
+            if (radio) radio.checked = true;
+
+            const notesEl = document.getElementById('order-notes');
+            if (notesEl && contextHint && !notesEl.value.trim()) {
+                notesEl.value = contextHint + ' - ';
+            }
+
+            updateEstimate();
+            const orderSection = document.getElementById('order');
+            if (orderSection) {
+                orderSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            setTimeout(() => {
+                if (notesEl) notesEl.focus({ preventScroll: true });
+            }, 450);
+        }
+
+        /* ----------------------------------------------------------
+           6. LIVE JSON CONFIG EDITOR, WORKER VALIDATION & STORAGE
+        ---------------------------------------------------------- */
+        function setJsonStatus(valid, message) {
+            jsonIsValid = valid;
+            const status = document.getElementById('json-status');
+            const saveBtn = document.getElementById('json-save-btn');
+            if (status) {
+                status.className = `inline-flex items-center gap-1.5 ${valid ? 'text-craft-sage' : 'text-craft-copper'}`;
+                status.innerHTML = `<span aria-hidden="true" class="size-1.5 rounded-full bg-current"></span><span>${escapeHtml(message)}</span>`;
+            }
+            if (saveBtn) {
+                saveBtn.disabled = !valid;
+            }
+        }
+
+        function bindJsonLiveValidation() {
+            const textarea = document.getElementById('json-editor-textarea');
+            if (!textarea) return;
+            textarea.addEventListener('input', () => {
+                clearTimeout(jsonValidateTimer);
+                jsonValidateTimer = setTimeout(async () => {
+                    try {
+                        await JsonWorkerService.parse(textarea.value);
+                        setJsonStatus(true, 'JSON looks good');
+                    } catch (err) {
+                        setJsonStatus(false, 'Syntax error: ' + err.message);
+                    }
+                }, 180);
+            });
+        }
+
+        function toggleJsonModal(forceOpen, triggerEl) {
+            const modal = document.getElementById('json-modal');
+            const textarea = document.getElementById('json-editor-textarea');
+            if (!modal || !textarea) return;
+
+            const isHidden = modal.classList.contains('hidden');
+            const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+
+            if (shouldOpen) {
+                lastModalTrigger = triggerEl || document.activeElement;
+                textarea.value = JSON.stringify(siteConfig, null, 2);
+                setJsonStatus(true, 'JSON looks good');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.classList.add('overflow-hidden');
+                setTimeout(() => textarea.focus(), 40);
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.classList.remove('overflow-hidden');
+                if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+                    lastModalTrigger.focus();
+                }
+            }
+        }
+
+        function handleModalBackdropClick(event) {
+            if (event.target === event.currentTarget) {
+                toggleJsonModal(false);
+            }
+        }
+
+        async function formatJsonInEditor() {
+            const textarea = document.getElementById('json-editor-textarea');
+            try {
+                const { formatted } = await JsonWorkerService.format(textarea.value);
+                if (formatted) textarea.value = formatted;
+                setJsonStatus(true, 'Formatted cleanly');
+            } catch (err) {
+                setJsonStatus(false, 'Cannot format: ' + err.message);
+            }
+        }
+
+        async function applyJsonFromEditor() {
+            const textarea = document.getElementById('json-editor-textarea');
+            try {
+                const { parsed } = await JsonWorkerService.parse(textarea.value);
+                siteConfig = deepMergeWithDefaults(defaultConfig, parsed);
+                document.getElementById('site-config').textContent = JSON.stringify(siteConfig, null, 2);
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(siteConfig));
+                } catch (_) {}
+                renderAllFromConfig();
+                setJsonStatus(true, 'Saved and updated');
+                toggleJsonModal(false);
+                showToast('Page updated from your JSON!', 'sage');
+            } catch (err) {
+                setJsonStatus(false, 'JSON error: ' + err.message);
+            }
+        }
+
+        function downloadConfigJson() {
+            const dataStr = JSON.stringify(siteConfig, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'config.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Downloaded config.json', 'sage');
+        }
+
+        function loadExternalJsonFile(event) {
+            const input = event.target;
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const { parsed } = await JsonWorkerService.parse(e.target.result);
+                    siteConfig = deepMergeWithDefaults(defaultConfig, parsed);
+                    document.getElementById('json-editor-textarea').value = JSON.stringify(siteConfig, null, 2);
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteConfig));
+                    } catch (_) {}
+                    renderAllFromConfig();
+                    setJsonStatus(true, 'Loaded ' + file.name);
+                    showToast('Loaded ' + file.name + '!', 'sage');
+                } catch (err) {
+                    setJsonStatus(false, 'Invalid JSON file: ' + err.message);
+                    showToast('Invalid JSON file: ' + err.message, 'amber');
+                } finally {
+                    // Reset file input so loading the same filename again still triggers onchange
+                    input.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetConfigJson() {
+            siteConfig = structuredCloneSafe(defaultConfig);
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (_) {}
+            const textarea = document.getElementById('json-editor-textarea');
+            if (textarea) textarea.value = JSON.stringify(siteConfig, null, 2);
+            setJsonStatus(true, 'Reset to defaults');
+            renderAllFromConfig();
+            showToast('Reset to default config.json', 'amber');
+        }
+
+        /* ----------------------------------------------------------
+           7. PROJECTS RENDERER, COUNTS & FILTER
+        ---------------------------------------------------------- */
+        function updateProjectFilterCounts() {
+            const list = Array.isArray(siteConfig.projects) ? siteConfig.projects : [];
+            const counts = {
+                all: list.length,
+                telegram: list.filter(p => p.category === 'telegram').length,
+                web: list.filter(p => p.category === 'web').length,
+                infra: list.filter(p => p.category === 'infra').length,
+            };
+            document.querySelectorAll('[data-filter-count]').forEach(el => {
+                const key = el.getAttribute('data-filter-count');
+                el.textContent = `(${counts[key] ?? 0})`;
+            });
+        }
+
+        function renderProjects(filter = 'all') {
+            currentProjectFilter = filter;
+            const grid = document.getElementById('projects-grid');
+            if (!grid) return;
+
+            const list = Array.isArray(siteConfig.projects) ? siteConfig.projects : [];
+            const filtered = filter === 'all' ? list : list.filter(p => p.category === filter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full rounded-2xl border border-dashed border-ink-700 bg-ink-900/50 p-10 text-center">
+                        <p class="font-mono text-sm text-paper-300">No projects listed in this category yet.</p>
+                        <button type="button" onclick="filterProjects('all')" class="mt-3 rounded-xl border border-ink-700 bg-ink-850 px-4 py-2 font-mono text-xs text-craft-amber transition hover:bg-ink-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                            Show all work
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const catToArch = { telegram: 0, web: 1, infra: 3 };
+
+            grid.innerHTML = filtered.map(proj => {
+                const archIdx = catToArch[proj.category] ?? 0;
+                return `
+                    <article class="group/proj flex flex-col justify-between rounded-2xl border border-paper-100/10 bg-card-surface p-6 shadow-craft transition duration-200 ease-craft hover:-translate-y-0.5 hover:border-craft-amber/35 hover:shadow-craft-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7">
+                        <div>
+                            <div class="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                                <span class="rounded-full border border-ink-700 bg-ink-900 px-2.5 py-1 text-craft-amber">
+                                    ${escapeHtml(proj.tag)}
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 text-craft-sage">
+                                    <span aria-hidden="true" class="size-1.5 rounded-full bg-craft-sage"></span>
+                                    ${escapeHtml(proj.metrics)}
+                                </span>
+                            </div>
+                            <h3 class="mb-2.5 text-balance text-xl font-bold tracking-tight text-paper-100 transition group-hover/proj:text-white">${escapeHtml(proj.title)}</h3>
+                            <p class="mb-6 text-pretty text-sm leading-relaxed text-paper-400">${escapeHtml(proj.story)}</p>
+                        </div>
+                        <div>
+                            <div class="mb-5 flex flex-wrap gap-1.5">
+                                ${(Array.isArray(proj.tech) ? proj.tech : []).map(t => `<span class="rounded-md border border-ink-800 bg-ink-950 px-2.5 py-1 font-mono text-[11px] text-paper-300">${escapeHtml(t)}</span>`).join('')}
+                            </div>
+                            <div class="flex items-center justify-between gap-2 border-t border-paper-100/10 pt-4 font-mono text-xs">
+                                <span class="text-paper-500">Built at ${escapeHtml(siteConfig.meta.domain)}</span>
+                                <button type="button" onclick="jumpToOrderWithContext(${archIdx}, ${escapeHtml(JSON.stringify('Similar to: ' + (proj.title || '')))})" class="rounded px-1 py-0.5 font-semibold text-paper-200 underline-offset-4 transition hover:text-craft-amber hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-craft-amber">
+                                    Build something similar <span aria-hidden="true" class="inline-block transition-transform duration-200 group-hover/proj:translate-x-0.5 motion-reduce:transform-none">→</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function filterProjects(category) {
+            document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+                btn.setAttribute('aria-pressed', String(btn.dataset.filter === category));
+            });
+            renderProjects(category);
+        }
+
+        /* ----------------------------------------------------------
+           8. ORDER FORM RENDERER, LIVE RECEIPT & MESSAGE BUILDER
+        ---------------------------------------------------------- */
+        function renderOrderControls(orderCfg) {
+            const archs = Array.isArray(orderCfg.architectures) ? orderCfg.architectures : [];
+            const addons = Array.isArray(orderCfg.addons) ? orderCfg.addons : [];
+            if (selectedArchIndex >= archs.length) selectedArchIndex = 0;
+
+            const archContainer = document.getElementById('arch-options');
+            if (archContainer) {
+                archContainer.innerHTML = archs.map((a, i) => `
+                    <label class="group relative flex cursor-pointer flex-col justify-between rounded-xl border border-ink-700 bg-ink-900/90 p-4 transition duration-200 hover:border-paper-500/40 focus-within:ring-2 focus-within:ring-craft-amber has-[:checked]:border-craft-amber has-[:checked]:bg-craft-amber/10 has-[:checked]:ring-1 has-[:checked]:ring-craft-amber/40">
+                        <input type="radio" name="service-arch" value="${i}" ${i === selectedArchIndex ? 'checked' : ''} onchange="selectArch(${i})" class="sr-only">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-paper-100">${escapeHtml(a.name)}</span>
+                            <i aria-hidden="true" class="${escapeHtml(sanitizeIconClass(a.icon))} text-craft-amber"></i>
+                        </div>
+                        <p class="mt-1.5 text-xs leading-relaxed text-paper-400">${escapeHtml(a.desc)}</p>
+                        <div class="mt-3 flex items-center justify-between border-t border-paper-100/5 pt-2.5 font-mono text-[11px] tabular-nums text-paper-400">
+                            <span>Base: <strong class="text-paper-200">$${safeNumber(a.cost)}</strong></span>
+                            <span>~${safeNumber(a.days, 1)}d</span>
+                        </div>
+                    </label>
+                `).join('');
+            }
+
+            const addonContainer = document.getElementById('addon-options');
+            if (addonContainer) {
+                addonContainer.innerHTML = addons.map(ad => `
+                    <label class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-ink-700 bg-ink-900/90 p-3.5 transition duration-200 hover:border-paper-500/40 focus-within:ring-2 focus-within:ring-craft-amber has-[:checked]:border-craft-amber/50 has-[:checked]:bg-craft-amber/5">
+                        <span class="flex items-center gap-3">
+                            <input type="checkbox" onchange="updateEstimate()" value="${escapeHtml(ad.label)}" data-cost="${safeNumber(ad.cost)}" data-days="${safeNumber(ad.days)}" class="addon-check size-4 rounded border-ink-600 accent-craft-amber focus:outline-none" ${ad.defaultChecked ? 'checked' : ''}>
+                            <span class="text-xs font-medium text-paper-200">${escapeHtml(ad.label)}</span>
+                        </span>
+                        <span class="shrink-0 font-mono text-[11px] tabular-nums text-paper-400">+$${safeNumber(ad.cost)}</span>
+                    </label>
+                `).join('');
+            }
+
+            updateEstimate();
+        }
+
+        function selectArch(index) {
+            selectedArchIndex = index;
+            updateEstimate();
+        }
+
+        function updateEstimate() {
+            const orderCfg = siteConfig.orderForm || {};
+            const archs = Array.isArray(orderCfg.architectures) ? orderCfg.architectures : [];
+            const arch = archs[selectedArchIndex] || { name: 'Custom Build', cost: 300, days: 5 };
+
+            const baseCost = safeNumber(arch.cost, 300);
+            let totalCost = baseCost;
+            let totalDays = safeNumber(arch.days, 5);
+            const selectedAddons = [];
+
+            document.querySelectorAll('.addon-check:checked').forEach(chk => {
+                const addCost = safeNumber(chk.dataset.cost, 0);
+                const addDays = safeNumber(chk.dataset.days, 0);
+                totalCost += addCost;
+                totalDays += addDays;
+                selectedAddons.push({ label: chk.value, cost: addCost });
+            });
+
+            const slider = document.getElementById('priority-slider');
+            const priority = safeNumber(slider ? slider.value : 2, 2);
+            const label = document.getElementById('priority-label');
+            let paceText = 'Normal (0%)';
+
+            if (priority === 1) {
+                if (label) label.textContent = 'No rush (-10%)';
+                if (slider) slider.setAttribute('aria-valuetext', 'No rush, 10 percent discount');
+                paceText = 'No rush (-10%)';
+                totalCost = Math.round(totalCost * 0.9);
+                totalDays += 3;
+            } else if (priority === 2) {
+                if (label) label.textContent = 'Normal speed';
+                if (slider) slider.setAttribute('aria-valuetext', 'Normal speed');
+                paceText = 'Normal (0%)';
+            } else {
+                if (label) label.textContent = 'Rush job (+25%)';
+                if (slider) slider.setAttribute('aria-valuetext', 'Rush job, plus 25 percent');
+                paceText = 'Rush job (+25%)';
+                totalCost = Math.round(totalCost * 1.25);
+                totalDays = Math.max(2, Math.round(totalDays * 0.65));
+            }
+
+            const receiptBody = document.getElementById('receipt-tbody');
+            if (receiptBody) {
+                const rowsHtml = [
+                    `<tr>
+                        <td class="py-2.5 pr-3 font-semibold text-paper-100">${escapeHtml(arch.name)}</td>
+                        <td class="py-2.5 text-right tabular-nums text-paper-200">$${baseCost}</td>
+                    </tr>`,
+                    ...selectedAddons.map(ad => `
+                        <tr>
+                            <td class="py-2 pr-3 text-paper-300">+ ${escapeHtml(ad.label)}</td>
+                            <td class="py-2 text-right tabular-nums text-paper-400">+$${ad.cost}</td>
+                        </tr>
+                    `),
+                ];
+                receiptBody.innerHTML = rowsHtml.join('');
+            }
+
+            setText('summary-pace-delta', paceText);
+            setText('summary-days', `~${totalDays} Days`);
+            setText('summary-cost', `$${totalCost}`);
+            updateLiveBriefPreview();
+        }
+
+        function buildOrderBriefText() {
+            const orderCfg = siteConfig.orderForm || {};
+            const archs = Array.isArray(orderCfg.architectures) ? orderCfg.architectures : [];
+            const arch = archs[selectedArchIndex] || { name: 'Custom Build' };
+            const clientName = (document.getElementById('order-name')?.value || '').trim() || 'Not given';
+            const clientContact = (document.getElementById('order-contact')?.value || '').trim() || 'Not given';
+            const notes = (document.getElementById('order-notes')?.value || '').trim() || 'No extra notes yet.';
+            const days = document.getElementById('summary-days')?.textContent || '';
+            const cost = document.getElementById('summary-cost')?.textContent || '';
+            const pace = document.getElementById('summary-pace-delta')?.textContent || 'Normal';
+            const addons = Array.from(document.querySelectorAll('.addon-check:checked')).map(c => c.value).join(', ') || 'None';
+
+            return `Hey ${siteConfig.meta.telegramHandle}, putting together a project brief from ${siteConfig.meta.domain}:\n` +
+                `- Name: ${clientName} (${clientContact})\n` +
+                `- Project: ${arch.name}\n` +
+                `- Extras: ${addons}\n` +
+                `- Pace: ${pace}\n` +
+                `- Rough time: ${days}\n` +
+                `- Rough budget: ${cost}\n` +
+                `- Notes: ${notes}`;
+        }
+
+        function updateLiveBriefPreview() {
+            const previewEl = document.getElementById('order-message-preview');
+            if (previewEl) {
+                previewEl.textContent = buildOrderBriefText();
+            }
+        }
+
+        function resetOrderForm() {
+            const nameEl = document.getElementById('order-name');
+            const contactEl = document.getElementById('order-contact');
+            const notesEl = document.getElementById('order-notes');
+            const slider = document.getElementById('priority-slider');
+            if (nameEl) nameEl.value = '';
+            if (contactEl) contactEl.value = '';
+            if (notesEl) notesEl.value = '';
+            if (slider) slider.value = '2';
+            selectedArchIndex = 0;
+            renderOrderControls(siteConfig.orderForm || {});
+            showToast('Cleared project brief', 'amber');
+        }
+
+        function copyOrderBriefOnly() {
+            copyText(buildOrderBriefText(), 'Copied your project brief to clipboard!');
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            const orderText = buildOrderBriefText();
+            copyText(orderText, 'Copied your brief. Opening Telegram...');
+            const tgUrl = sanitizeUrl(siteConfig.meta.telegramUrl, 'https://t.me/drkingbd');
+            setTimeout(() => {
+                window.open(tgUrl, '_blank', 'noopener,noreferrer');
+            }, 450);
+        }
+
+        /* ----------------------------------------------------------
+           9. QUICK CONTACT FORM (Unified & Validated)
+        ---------------------------------------------------------- */
+        function clearQuickError() {
+            const errEl = document.getElementById('quick-msg-error');
+            const msgEl = document.getElementById('quick-msg');
+            if (errEl) errEl.classList.add('hidden');
+            if (msgEl) msgEl.removeAttribute('aria-invalid');
+        }
+
+        function handleQuickMessageSubmit(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('quick-name');
+            const msgInput = document.getElementById('quick-msg');
+            const errEl = document.getElementById('quick-msg-error');
+
+            const name = (nameInput?.value || '').trim() || 'Someone from the site';
+            const msg = (msgInput?.value || '').trim();
+
+            if (!msg) {
+                if (errEl) errEl.classList.remove('hidden');
+                if (msgInput) {
+                    msgInput.setAttribute('aria-invalid', 'true');
+                    msgInput.focus();
+                }
+                return;
+            }
+
+            clearQuickError();
+            const formatted = `Hey ${siteConfig.meta.telegramHandle} (${name} via ${siteConfig.meta.domain}):\n\n${msg}`;
+            copyText(formatted, 'Note copied. Opening Telegram...');
+            const tgUrl = sanitizeUrl(siteConfig.meta.telegramUrl, 'https://t.me/drkingbd');
+            setTimeout(() => {
+                window.open(tgUrl, '_blank', 'noopener,noreferrer');
+            }, 450);
+        }
+
+        /* ----------------------------------------------------------
+           10. SCROLLSPY NAVIGATION & READING PROGRESS BAR
+        ---------------------------------------------------------- */
+        function initScrollSpyAndProgress() {
+            const sections = ['services', 'projects', 'order', 'contact']
+                .map(id => document.getElementById(id))
+                .filter(Boolean);
+            const navLinks = document.querySelectorAll('.nav-spy-link');
+
+            if ('IntersectionObserver' in window && sections.length > 0) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const activeId = entry.target.id;
+                            navLinks.forEach(link => {
+                                if (link.dataset.navTarget === activeId) {
+                                    link.setAttribute('aria-current', 'location');
+                                } else {
+                                    link.removeAttribute('aria-current');
+                                }
+                            });
+                        }
+                    });
+                }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+
+                sections.forEach(sec => observer.observe(sec));
+            }
+
+            // Lightweight rAF-throttled reading progress bar
+            const bar = document.getElementById('scroll-progress-bar');
+            if (bar) {
+                let ticking = false;
+                const updateBar = () => {
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+                    bar.style.width = pct.toFixed(1) + '%';
+                    ticking = false;
+                };
+                window.addEventListener('scroll', () => {
+                    if (!ticking) {
+                        window.requestAnimationFrame(updateBar);
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+        }
+
+        /* ----------------------------------------------------------
+           11. UI UTILITIES (Toast, Clipboard, Mobile Drawer, Focus Trap)
+        ---------------------------------------------------------- */
+        function showToast(message, tone = 'amber') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            // Keep toast stack tidy (max 3 visible)
+            while (container.children.length >= 3) {
+                container.firstElementChild.remove();
+            }
+
+            const toast = document.createElement('div');
+            const accent = tone === 'sage'
+                ? 'border-craft-sage/50 text-craft-sage'
+                : 'border-craft-amber/50 text-craft-amber';
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 rounded-xl border ${accent} bg-ink-900/95 px-4 py-3 font-mono text-xs text-paper-100 shadow-2xl backdrop-blur-md transition duration-300`;
+            toast.innerHTML = `<span aria-hidden="true">●</span><div class="flex-1 text-paper-100">${escapeHtml(message)}</div>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-1');
+                setTimeout(() => toast.remove(), 260);
+            }, 3000);
+        }
+
+        function copyText(text, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = String(text ?? '');
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, ta.value.length);
+            try {
+                const ok = document.execCommand('copy');
+                showToast(ok ? (msg || 'Copied to clipboard!') : 'Copy: ' + text, ok ? 'sage' : 'amber');
+            } catch (_) {
+                showToast('Copy: ' + text, 'amber');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function toggleMobileMenu(forceOpen) {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!menu || !btn || !icon) return;
+
+            const isHidden = menu.classList.contains('hidden');
+            const willOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+
+            menu.classList.toggle('hidden', !willOpen);
+            btn.setAttribute('aria-expanded', String(willOpen));
+            icon.className = willOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        }
+
+        // Global Keyboard Handling: Escape closes modal/menu, Tab traps focus in modal
+        window.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('json-modal');
+            const modalOpen = modal && !modal.classList.contains('hidden');
+
+            if (e.key === 'Escape') {
+                if (modalOpen) {
+                    toggleJsonModal(false);
+                    return;
+                }
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu(false);
+                    document.getElementById('mobile-menu-btn')?.focus();
+                }
+            }
+
+            if (e.key === 'Tab' && modalOpen) {
+                const panel = document.getElementById('json-modal-panel');
+                const focusables = panel.querySelectorAll('button:not([disabled]), input, textarea, a[href], [tabindex]:not([tabindex="-1"])');
+                if (focusables.length === 0) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+
+        window.addEventListener('beforeunload', () => {
+            JsonWorkerService.teardown();
+            if (dhakaClockInterval) clearInterval(dhakaClockInterval);
+        });
+
+        window.addEventListener('DOMContentLoaded', initSiteConfig);
+    </script>
+</body>
+</html>
